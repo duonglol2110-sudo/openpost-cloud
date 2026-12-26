@@ -2,11 +2,9 @@ name: Keep OpenPost Awake (24/7 Free)
 
 on:
   schedule:
-    # Ping every 10 minutes to prevent Render Free 15-min spin-down
-    # and Supabase Free 7-day inactivity pause.
-    # Note: GitHub Actions cron can occasionally jitter by a few minutes;
-    # for guaranteed 0-sleep 24/7, pair with free cron-job.org (every 10 min).
-    - cron: "*/10 * * * *"
+    # Ping every 5 minutes (free & unlimited on public GitHub repos)
+    # to prevent Render Free 15-min spin-down and Supabase Free 7-day pause.
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
