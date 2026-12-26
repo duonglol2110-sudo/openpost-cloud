@@ -1,0 +1,7 @@
+.env
+.env.local
+data/
+postgres/
+media/
+*.log
+.DS_Store

@@ -1,0 +1,22 @@
+# =============================================================================
+# Render Blueprint — 1-Click Free Cloud Deploy for OpenDesign (100% Original)
+# Deploy this in a separate Render workspace (or without keep-alive ping)
+# so it does not compete with OpenPost's 750 free hours/month.
+# =============================================================================
+services:
+  - type: web
+    name: opendesign
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./opendesign/Dockerfile
+    dockerContext: ./opendesign
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=192
+      - key: OD_API_TOKEN
+        generateValue: true

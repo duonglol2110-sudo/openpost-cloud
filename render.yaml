@@ -1,0 +1,76 @@
+# =============================================================================
+# Render Blueprint — 1-Click Free Cloud Deploy for OpenPost (100% Original)
+# Region: Singapore (closest to Vietnam, low latency with Supabase ap-southeast-1)
+# Cost: $0/month, No credit card required (750 free hours/month per workspace)
+# =============================================================================
+services:
+  - type: web
+    name: openpost
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./openpost/Dockerfile
+    dockerContext: ./openpost
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: commit
+    envVars:
+      # --- Required: Paste your Supabase Free PostgreSQL 17 Session Pooler URI (:5432) ---
+      - key: OPENPOST_DATABASE_URL
+        sync: false
+
+      # --- Auto-generated secure secrets (BACK THESE UP from Render -> Environment!) ---
+      - key: OPENPOST_JWT_SECRET
+        generateValue: true
+      - key: OPENPOST_ENCRYPTION_KEY
+        generateValue: true
+
+      # --- OpenPost Core, Design Editors & MCP Server ---
+      - key: OPENPOST_EDITION
+        value: selfhost
+      - key: OPENPOST_MCP_MODE
+        value: direct
+      - key: OPENPOST_IMAGE_EDITOR_ENABLED
+        value: "true"
+      - key: OPENPOST_MEME_GENERATOR_ENABLED
+        value: "true"
+      - key: OPENPOST_PUBLIC_PROFILES_ENABLED
+        value: "true"
+      - key: OPENPOST_TRUSTED_PROXY_CIDRS
+        value: 10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,127.0.0.1/32,::1/128
+      - key: GOMEMLIMIT
+        value: 360MiB
+      - key: GOGC
+        value: "50"
+      - key: TZ
+        value: UTC
+
+      # --- Optional (Recommended): Persistent Media on Supabase Free S3 Storage (1 GB) ---
+      # Leave empty on first deploy to test immediately, then fill in Render -> Environment.
+      - key: OPENPOST_S3_ENDPOINT
+        value: ""
+      - key: OPENPOST_S3_REGION
+        value: ap-southeast-1
+      - key: OPENPOST_S3_BUCKET
+        value: openpost-media
+      - key: OPENPOST_S3_ACCESS_KEY_ID
+        value: ""
+      - key: OPENPOST_S3_SECRET_ACCESS_KEY
+        value: ""
+      - key: OPENPOST_S3_PUBLIC_BASE_URL
+        value: ""
+      - key: OPENPOST_S3_FORCE_PATH_STYLE
+        value: "true"
+
+      # --- Optional: AI Writing, Image Editor Assistant & AI Image Generation ---
+      - key: OPENPOST_AI_API_KEY
+        value: ""
+      - key: OPENPOST_AI_BASE_URL
+        value: ""
+      - key: FAL_KEY
+        value: ""
+
+      # --- Optional: Zernio 1-Key Multi-Platform Connect ---
+      - key: OPENPOST_ZERNIO_INSTANCE_API_KEY
+        value: ""
+      - key: OPENPOST_ZERNIO_INSTANCE_PLATFORMS
+        value: ""

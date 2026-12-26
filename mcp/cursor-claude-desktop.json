@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "openpost": {
+      "url": "https://YOUR-OPENPOST.onrender.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_OPENPOST_MCP_TOKEN"
+      }
+    }
+  }
+}

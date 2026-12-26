@@ -1,0 +1,31 @@
+name: Keep OpenPost Awake (24/7 Free)
+
+on:
+  schedule:
+    # Ping every 10 minutes to prevent Render Free 15-min spin-down
+    # and Supabase Free 7-day inactivity pause.
+    # Note: GitHub Actions cron can occasionally jitter by a few minutes;
+    # for guaranteed 0-sleep 24/7, pair with free cron-job.org (every 10 min).
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping OpenPost readiness endpoint
+        env:
+          OPENPOST_URL: ${{ vars.OPENPOST_URL }}
+        run: |
+          if [ -z "$OPENPOST_URL" ]; then
+            echo "OPENPOST_URL repository variable is not set yet. Skipping ping."
+            echo "Set it at: Settings -> Secrets and variables -> Actions -> Variables -> New repository variable (OPENPOST_URL = https://your-service.onrender.com)"
+            exit 0
+          fi
+          TARGET="${OPENPOST_URL%/}/api/v1/ready"
+          echo "Pinging ${TARGET}..."
+          RESPONSE=$(curl -fsS --max-time 60 --retry 2 --retry-delay 5 "${TARGET}")
+          echo "Response: ${RESPONSE}"

@@ -1,0 +1,43 @@
+# =============================================================================
+# All-in-One Self-Hosted Docker Compose (Backup cho VPS 24/7 hoặc PC/Mini-PC)
+# Chạy nguyên bản OpenPost (kèm PostgreSQL 17 tích hợp) + OpenDesign
+# =============================================================================
+services:
+  openpost:
+    image: ghcr.io/getopenpost/openpost:v9.36.0
+    container_name: openpost
+    restart: unless-stopped
+    stop_grace_period: 30s
+    env_file:
+      - .env
+    ports:
+      - "${OPENPOST_HOST_PORT:-8080}:8080"
+    volumes:
+      - openpost_data:/data
+    environment:
+      - OPENPOST_PORT=8080
+      - OPENPOST_EDITION=selfhost
+      - OPENPOST_MEDIA_PATH=/data/media
+      - OPENPOST_IMAGE_EDITOR_ENABLED=true
+      - OPENPOST_MEME_GENERATOR_ENABLED=true
+      - OPENPOST_MCP_MODE=direct
+
+  opendesign:
+    image: ghcr.io/nexu-io/od:latest
+    container_name: opendesign
+    restart: unless-stopped
+    ports:
+      - "${OPENDESIGN_HOST_PORT:-7456}:7456"
+    volumes:
+      - opendesign_data:/app/.od
+    environment:
+      - NODE_ENV=production
+      - NODE_OPTIONS=--max-old-space-size=192
+      - OD_BIND_HOST=0.0.0.0
+      - OD_PORT=7456
+      - OD_ALLOWED_ORIGINS=${OPENDESIGN_ALLOWED_ORIGINS:-http://localhost:7456}
+      - OD_API_TOKEN=${OD_API_TOKEN:-}
+
+volumes:
+  openpost_data:
+  opendesign_data:

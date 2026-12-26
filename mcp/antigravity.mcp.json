@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "openpost": {
+      "command": "openpost-mcp",
+      "args": ["--profile", "cloud"]
+    }
+  }
+}
